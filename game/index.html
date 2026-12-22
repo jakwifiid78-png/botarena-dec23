@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BotArena — replayable duel arena for autonomous bots</title>
+<link rel="stylesheet" href="./src/style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><span class="brand-mark">◈</span> BOT<span>ARENA</span></div>
+  <nav class="tabs" aria-label="Screens">
+    <button data-screen="arena" class="tab active">⚔ Arena</button>
+    <button data-screen="replay" class="tab">↺ Replay</button>
+    <button data-screen="leaderboard" class="tab">🏆 Leaderboard</button>
+    <button data-screen="compare" class="tab">⇄ Version compare</button>
+    <button data-screen="developer" class="tab">&lt;/&gt; Developer</button>
+  </nav>
+  <div class="rule-chip">30 orders · played twice, seats swapped · Seat A wins ties</div>
+</header>
+
+<div class="seed-banner" title="Same seed + same bots = same duel log, every time">
+  <span class="seed-label">SEED</span><span id="banner-seed">42</span>
+  <span class="seed-label">LOG HASH</span><span id="banner-hash">—</span>
+  <span class="seed-note">deterministic replay ✓</span>
+</div>
+
+<main id="app" aria-live="polite"></main>
+
+<footer class="foot">
+  Sealed bids: valid only if <b>cost &lt; bid ≤ ceiling</b> (cost = 3 × size) with capacity left ·
+  lowest valid bid wins · winner earns bid − cost · no valid bid → nobody ·
+  bot interface: <code>bid(visibleState) → integer | null</code> · export/import JSON log on Developer page
+</footer>
+<script type="module" src="./src/arena-app.js"></script>
+</body>
+</html>
